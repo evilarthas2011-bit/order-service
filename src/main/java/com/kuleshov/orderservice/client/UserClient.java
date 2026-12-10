@@ -58,11 +58,17 @@ public class UserClient {
     }
 
     private Optional<UserInfoDto> findByEmailFallback(String email, Throwable t) {
+        if (t instanceof UserNotFoundException notFound) {
+            throw notFound;
+        }
         log.warn("Circuit breaker fallback (email={}): {}", email, t.getMessage());
         return Optional.empty();
     }
 
     private Optional<UserInfoDto> findByIdFallback(Long userId, Throwable t) {
+        if (t instanceof UserNotFoundException notFound) {
+            throw notFound;
+        }
         log.warn("Circuit breaker fallback (userId={}): {}", userId, t.getMessage());
         return Optional.empty();
     }
